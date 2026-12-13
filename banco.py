@@ -14,24 +14,12 @@ operacoes_realizadas = 0
 operacoes_recusadas = 0
 
 
-# Opções do MENU----------------------------------------------------------------------------------------------------------------------------------------------
-
-opcoes = {  "1": "Depositar dinheiro",
-            "2": "Levantar dinheiro",
-            "3": "Transferir dinheiro",
-            "4": "Consultar saldo",
-            "5": "Dados da conta",
-            "6": "Histórico de operações",
-            "7": "Estatísticas da conta",
-            "0": "Sair",}
-
-
 # MENU-------------------------------------------------------------------------------------------------------------------------------------------------
 
 def menu() -> str:
     print("\nMENU:")
 
-    for numero, descricao in opcoes.items():
+    for numero, descricao in c.OPCOES.items():
         print(f"{numero} - {descricao}")
 
     return input("\nEscolha uma Opção: ").strip()
@@ -44,19 +32,19 @@ def opcao_menu(saldo_atual: Decimal) -> tuple[Decimal, str]:
 
     match opcao:
         case "1":
-            print(f"Escolheu: {opcoes[opcao]}")
+            print(f"Escolheu: {c.OPCOES[opcao]}")
             saldo_atual = depositar_dinheiro(saldo_atual)
         case "2":
-            print(f"Escolheu: {opcoes[opcao]}")
+            print(f"Escolheu: {c.OPCOES[opcao]}")
             saldo_atual = levantar_dinheiro(saldo_atual)
         case "4":
-            print(f"Escolheu: {opcoes[opcao]}")
+            print(f"Escolheu: {c.OPCOES[opcao]}")
             print(f"Saldo disponível: {saldo_atual:.2f}€")
         case "3" | "5" | "6" | "7":
-            print(f"Escolheu: {opcoes[opcao]}")
+            print(f"Escolheu: {c.OPCOES[opcao]}")
             print("Esta opção ainda não está disponível.")
         case "0":
-            print(f"Escolheu: {opcoes[opcao]}")
+            print(f"Escolheu: {c.OPCOES[opcao]}")
             print("Obrigado por usar o nosso Banco. Até breve!")
         case _:
             print("Opção Invalida")

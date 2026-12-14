@@ -1,7 +1,7 @@
 from decimal import Decimal, InvalidOperation
 from getpass import getpass
 import config as c
-
+from dataclasses import dataclass
 #Variaveis
 
 total_depositado = 0
@@ -13,7 +13,59 @@ maior_levantamento = 0
 operacoes_realizadas = 0
 operacoes_recusadas = 0
 
+@dataclass
+class Utilizador:
+    nome: str
+    idade: int
+    senha: str
+    pin: str
 
+class Conta:
+    def __init__(self, titular: Utilizador, saldo: Decimal):
+        self.titular = titular
+        self.saldo = saldo
+
+    
+    def depositar(self) -> None:
+        texto = input("Quanto deseja depositar? ").strip().replace(",", ".")
+
+        try:
+            valor = Decimal(texto)
+        except InvalidOperation:
+            print("Valor Invalido")
+            return
+
+        # Aceita no máximo 2 casas decimais (cêntimos)
+        if valor.is_finite() and valor > 0 and valor.as_tuple().exponent >= -2:
+            self.saldo += valor
+            print(f"Depositou {valor:.2f}€. Novo Saldo: {self.saldo:.2f}€")
+            return
+
+        print("Valor Invalido")
+
+
+
+    # Levantar Dinheiro------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+    def levantar_dinheiro(self) -> Decimal:
+        for numero, quantia in enumerate(c.VALORES, start=1):
+            print(f"{numero} - {quantia}€")
+
+        escolha = input("Escolha um valor: ").strip()
+        if not escolha.isdecimal() or not 1 <= int(escolha) <= len(c.VALORES):
+            print("Opção inválida")
+            return conta.saldo
+
+        quantia = c.VALORES[int(escolha) - 1]
+        if quantia > conta.saldo:
+            print(f"Saldo insuficiente. Saldo disponível: {conta.saldo:.2f}€")
+            return conta.saldo
+
+        conta.saldo -= quantia
+        print(f"Levantou {quantia}€. Novo Saldo: {conta.saldo:.2f}€")
+        return conta.saldo
+
+        
 # MENU-------------------------------------------------------------------------------------------------------------------------------------------------
 
 def menu() -> str:
@@ -27,19 +79,19 @@ def menu() -> str:
 
 # Escolher Opção-------------------------------------------------------------------------------------------------------------------------------------------
 
-def opcao_menu(saldo_atual: Decimal) -> tuple[Decimal, str]:
+def opcao_menu(conta: Conta) -> str:
     opcao = menu()
 
     match opcao:
         case "1":
             print(f"Escolheu: {c.OPCOES[opcao]}")
-            saldo_atual = depositar_dinheiro(saldo_atual)
+            conta.depositar()
         case "2":
             print(f"Escolheu: {c.OPCOES[opcao]}")
-            saldo_atual = levantar_dinheiro(saldo_atual)
+            conta.levantar_dinheiro()
         case "4":
             print(f"Escolheu: {c.OPCOES[opcao]}")
-            print(f"Saldo disponível: {saldo_atual:.2f}€")
+            print(f"Saldo disponível: {conta.saldo:.2f}€")
         case "3" | "5" | "6" | "7":
             print(f"Escolheu: {c.OPCOES[opcao]}")
             print("Esta opção ainda não está disponível.")
@@ -49,7 +101,7 @@ def opcao_menu(saldo_atual: Decimal) -> tuple[Decimal, str]:
         case _:
             print("Opção Invalida")
 
-    return saldo_atual, opcao
+    return opcao
 
 
 # Nome --------------------------------------------------------------------------------------------------------------------
@@ -157,52 +209,13 @@ def login(senha,pin):
 
 
 
-# Depositar Dinheiro------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
-def depositar_dinheiro(saldo_atual: Decimal) -> Decimal:
-    texto = input("Quanto deseja depositar? ").strip().replace(",", ".")
-
-    try:
-        valor = Decimal(texto)
-    except InvalidOperation:
-        print("Valor Invalido")
-        return saldo_atual
-
-    # Aceita no máximo 2 casas decimais (cêntimos)
-    if valor.is_finite() and valor > 0 and valor.as_tuple().exponent >= -2:
-        saldo_atual = saldo_atual + valor
-        print(f"Depositou {valor:.2f}€. Novo Saldo: {saldo_atual:.2f}€")
-        return saldo_atual
-
-    print("Valor Invalido")
-    return saldo_atual
-
-
-# Levantar Dinheiro------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-
-def levantar_dinheiro(saldo_atual: Decimal) -> Decimal:
-    for numero, quantia in enumerate(c.VALORES, start=1):
-        print(f"{numero} - {quantia}€")
-
-    escolha = input("Escolha um valor: ").strip()
-    if not escolha.isdecimal() or not 1 <= int(escolha) <= len(c.VALORES):
-        print("Opção inválida")
-        return saldo_atual
-
-    quantia = c.VALORES[int(escolha) - 1]
-    if quantia > saldo_atual:
-        print(f"Saldo insuficiente. Saldo disponível: {saldo_atual:.2f}€")
-        return saldo_atual
-
-    saldo_atual -= quantia
-    print(f"Levantou {quantia}€. Novo Saldo: {saldo_atual:.2f}€")
-    return saldo_atual
 
 
 # Programa Principal------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 def main() -> None:
-    saldo_atual = Decimal(c.SALDO_INICIAL)
+
     print("Bem-vindo ao nosso Banco")
     print("\nPara utilizar os nossos serviços,")
     print("necessita de criar uma conta.")
@@ -220,9 +233,12 @@ def main() -> None:
     pin = criar_pin()
     confirmar_credenciais(pin, "Confirme o PIN: ")
     print("PIN Confirmado")
-    # Dados da conta
     
-    is_success = login(senha, pin)
+    utilizador = Utilizador(nome, idade, senha, pin)
+    conta = Conta(utilizador, Decimal(c.SALDO_INICIAL))
+    # Dados da conta
+
+    is_success = login(utilizador.senha, utilizador.pin)
 
     if not is_success:
         exit()
@@ -230,15 +246,15 @@ def main() -> None:
     
  
     print("\nConta criada com sucesso")
-    print(f"Titular: {nome}")
-    print(f"Idade: {idade}")
-    print(f"Saldo Inicial: {saldo_atual:.2f}€")
+    print(f"Titular: {utilizador.nome}")
+    print(f"Idade: {utilizador.idade}")
+    print(f"Saldo Inicial: {conta.saldo:.2f}€")
     print("Estado da conta: Ativa")
 
 
 
     while True:
-        saldo_atual, opcao = opcao_menu(saldo_atual)
+        opcao = opcao_menu(conta)
         if opcao == "0":
             break
 

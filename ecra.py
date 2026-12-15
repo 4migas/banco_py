@@ -1,17 +1,15 @@
-# O que aparece no ecrã: boas-vindas, menu e dados da conta.
-
 import config as c
 from modelos.conta import Conta
 
 
-# Mostra a mensagem de entrada no banco.
+# Boas-vindas
 def boas_vindas() -> None:
     print("Bem-vindo ao nosso Banco!")
     print("\nPara utilizar os nossos serviços,")
     print("necessita de criar uma conta.")
 
 
-# Mostra as opções de OPCOES (config.py) e devolve a que a pessoa escolheu.
+# Menu
 def menu() -> str:
     print("\nMENU:")
 
@@ -21,8 +19,7 @@ def menu() -> str:
     return input("\nEscolha uma opção: ").strip()
 
 
-# Mostra o menu, faz a opção escolhida e devolve-a.
-# O main usa a opção devolvida para saber quando sair ("0").
+# Escolher opção
 def opcao_menu(conta: Conta) -> str:
     opcao = menu()
 
@@ -48,7 +45,7 @@ def opcao_menu(conta: Conta) -> str:
     return opcao
 
 
-# Mostra o titular, a idade, o saldo e o estado da conta.
+# Dados da conta
 def mostrar_dados(conta: Conta) -> None:
     print(f"Titular: {conta.titular.nome}")
     print(f"Idade: {conta.titular.idade}")

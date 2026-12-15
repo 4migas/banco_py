@@ -1,5 +1,5 @@
 # Banco em Python: ponto de entrada do programa.
-# Para correr: py banco.py
+# Para correr: py main.py
 #
 # Ficheiros do projeto:
 #   config.py              configurações (idades, limites, opções do menu)
@@ -35,7 +35,7 @@ def main() -> None:
             break
 
 
-# Só corre quando se faz "py banco.py" (e não quando outro ficheiro o importa).
+# Só corre quando se faz "py main.py" (e não quando outro ficheiro o importa).
 if __name__ == "__main__":
     # Ctrl+C (KeyboardInterrupt) ou Ctrl+Z (EOFError) terminam sem mostrar erro.
     try:

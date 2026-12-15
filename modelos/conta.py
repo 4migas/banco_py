@@ -1,3 +1,4 @@
+from dataclasses import dataclass
 from decimal import Decimal, InvalidOperation
 
 import config as c
@@ -5,11 +6,10 @@ from modelos.utilizador import Utilizador
 
 
 # Conta
+@dataclass
 class Conta:
-    # Criar conta
-    def __init__(self, titular: Utilizador, saldo: Decimal):
-        self.titular = titular
-        self.saldo = saldo
+    titular: Utilizador
+    saldo: Decimal
 
     # Depositar
     def depositar(self) -> None:

@@ -11,9 +11,11 @@ class Utilizador:
     idade: int
     senha: str = field(repr=False)
     pin: str = field(repr=False)
+    bloqueado: bool = field(default=False, repr=False)
 
 
     # Criar utilizador
+    @staticmethod
     def criar_utilizador() -> Utilizador:
         nome = Utilizador.pedir_nome()
         idade = Utilizador.pedir_idade(nome)
@@ -30,6 +32,7 @@ class Utilizador:
 
 
     # Nome
+    @staticmethod
     def pedir_nome() -> str:
         while True:
             nome = input("\nInsira o seu nome: ").strip().title()
@@ -41,6 +44,7 @@ class Utilizador:
 
 
     # Idade
+    @staticmethod
     def pedir_idade(nome: str) -> int:
         while True:
             idade = input(f"Qual é a sua idade, {nome}? ").strip()
@@ -58,6 +62,7 @@ class Utilizador:
 
 
     # Validar palavra-passe
+    @staticmethod
     def validar_senha(senha: str) -> bool:
         tem_maiuscula = any(caracter.isupper() for caracter in senha)
         tem_numero = any(caracter.isdigit() for caracter in senha)
@@ -66,6 +71,7 @@ class Utilizador:
 
 
     # Criar palavra-passe
+    @staticmethod
     def criar_senha() -> str:
         print("\nVamos criar uma palavra-passe. Tem de ter:")
         print(f"- no mínimo {c.TAMANHO_SENHA} caracteres")
@@ -82,6 +88,7 @@ class Utilizador:
 
 
     # PIN
+    @staticmethod
     def criar_pin() -> str:
         while True:
             pin = getpass(f"\nInsira um PIN de {c.TAMANHO_PIN} algarismos: ")
@@ -96,6 +103,7 @@ class Utilizador:
 
 
     # Confirmar credenciais
+    @staticmethod
     def confirmar_credenciais(valor: str, mensagem: str) -> None:
         while True:
             confirmacao = getpass(mensagem)
@@ -105,8 +113,16 @@ class Utilizador:
             print("Não coincide. Tente outra vez.")
 
 
+
     # Login
     def login(self) -> bool:
+
+        if self.bloqueado:
+            print("Conta bloqueada. Contacte o banco.")
+            return False
+
+
+
         print("\nFaça login para continuar.")
         tentativas_login = 0
 
@@ -125,5 +141,6 @@ class Utilizador:
             if restantes > 0:
                 print(f"Tentativas restantes: {restantes}")
 
+        self.bloqueado = True
         print("Conta bloqueada.")
         return False

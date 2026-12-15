@@ -27,7 +27,11 @@ def opcao_menu(conta: Conta) -> str:
         case "4":
             print(f"Escolheu: {c.OPCOES[opcao]}")
             print(f"Saldo disponível: {conta.saldo:.2f}€")
-        case "3" | "5" | "6" | "7":
+        case "5":
+            print(f"Escolheu: {c.OPCOES[opcao]}")
+            mostrar_dados(conta)
+        
+        case "3" | "6" | "7":
             print(f"Escolheu: {c.OPCOES[opcao]}")
             print("Esta opção ainda não está disponível.")
         case "0":
@@ -37,3 +41,14 @@ def opcao_menu(conta: Conta) -> str:
             print("Opção Invalida")
 
     return opcao
+
+def mostrar_dados(conta: Conta) -> None:
+    print(f"Titular: {conta.titular.nome}")
+    print(f"Idade: {conta.titular.idade}")
+    print(f"Saldo Inicial: {conta.saldo:.2f}€")
+    print("Estado da conta: Ativa")
+
+def wellcome():
+    print("Bem-vindo ao nosso Banco")
+    print("\nPara utilizar os nossos serviços,")
+    print("necessita de criar uma conta.")

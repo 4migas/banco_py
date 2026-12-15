@@ -11,7 +11,23 @@ class Utilizador:
     senha: str
     pin: str
 
-    
+
+def criar_utilizador() -> Utilizador:
+    nome = pedir_nome()
+    idade = pedir_idade(nome)
+
+    senha = criar_senha()
+    confirmar_credenciais(senha, "Confirme a Palavra Passe: ")
+    print("Palavra Passe Criada")
+
+    # Criar e confirmar PIN
+    pin = criar_pin()
+    confirmar_credenciais(pin, "Confirme o PIN: ")
+    print("PIN Confirmado")
+
+    return Utilizador(nome, idade, senha, pin)
+
+
 # Nome --------------------------------------------------------------------------------------------------------------------
 
 def pedir_nome() -> str:

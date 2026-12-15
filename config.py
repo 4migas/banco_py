@@ -10,6 +10,7 @@ LIMITE_DE_LEVANTAMENTO_POR_SESSAO = 600
 COMISSAO_DE_TRANSFERENCIA = Decimal(1.5)
 VALORES = [20, 40, 60, 100, 200]
 TENTATIVAS_MAX = 3
+DEPOSITO_MAXIMO = 10000
 OPCOES = {
     "1": "Depositar dinheiro",
     "2": "Levantar dinheiro",

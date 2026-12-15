@@ -19,7 +19,7 @@ class Conta:
             return
 
         # Aceita no máximo 2 casas decimais (cêntimos)
-        if valor.is_finite() and valor > 0 and valor.as_tuple().exponent >= -2:
+        if valor.is_finite() and 0 < valor <= c.DEPOSITO_MAXIMO and valor.as_tuple().exponent >= -2:
             self.saldo += valor
             print(f"Depositou {valor:.2f}€. Novo Saldo: {self.saldo:.2f}€")
             return
